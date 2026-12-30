@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.env
+*.env
+artifacts/*.mp4
+artifacts/*.wav
+artifacts/*.png
+artifacts/*.pdf

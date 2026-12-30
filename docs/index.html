@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShieldedFlow BNB — Confidential AI Agent Treasury &amp; NEAR Confidential Intents X-Ray</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="kicker">BNB Privacy Hackathon · NEAR Intents — Confidential Intents</div>
+        <h1>ShieldedFlow BNB</h1>
+        <p class="subtitle">
+          Confidential AI agent treasury, anti-correlation odd-cent split-settlement router, fail-closed spending &amp; timelock policy gates,
+          and selective-disclosure Merkle audit receipts running live on <strong>BNB Chain × NEAR Confidential Intents</strong>.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/shang309073819/shieldedflow-bnb" target="_blank" rel="noopener">GitHub Repo</a>
+        <a class="btn" href="https://github.com/shang309073819/shieldedflow-bnb/releases/tag/v0.1.0" target="_blank" rel="noopener">Demo Video &amp; Deck</a>
+        <button class="btn primary" id="verifyBtn" type="button">Verify SHA-256 Live</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="verify-bar">
+      <div>
+        <strong>Live NEAR Mainnet Proof:</strong>
+        Salt <span class="mono" id="saltVal">—</span> ·
+        ERC-191 Signer <span class="mono" id="signerVal">—</span> ·
+        SHA-256 <span class="mono" id="shaVal">—</span>
+      </div>
+      <div id="verifyStatus"><span class="pill info">Click “Verify SHA-256 Live” to hash evidence in browser</span></div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="xray">1. BscScan Leak vs NEAR Confidential X-Ray</button>
+      <button class="tab" data-tab="corridors">2. Live BNB Chain 1Click Corridors &amp; Splits</button>
+      <button class="tab" data-tab="policy">3. Agent Grant Policy &amp; Timelock Guard</button>
+      <button class="tab" data-tab="merkle">4. Selective-Disclosure Merkle Verifier</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="panel-xray">
+        <div class="card">
+          <h2>On-Chain Metadata Exposure Score (0–100 · Lower Is More Private)</h2>
+          <p class="lead">
+            Solves NEAR Confidential Intents' documented residual threat: even when swaps settle on NEAR's private shard (<code>intents.far</code>),
+            naive 1:1 round-number deposits remain linkable by amount + timing. ShieldedFlow's odd-cent split tranches &amp; jitter slash BscScan exposure by <strong>86.3%</strong>.
+          </p>
+          <div id="xrayBars"></div>
+        </div>
+        <div class="two-col" id="xrayCompare"></div>
+      </section>
+
+      <section class="panel" id="panel-corridors">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div>
+              <h2>5 Live BNB Chain Confidential Corridors (1Click API)</h2>
+              <p class="lead" style="margin-bottom:0">Real-time quotes captured directly from <code>https://1click.chaindefuser.com/v0/quote</code> across Arbitrum, Base, NEAR, Solana, and Ethereum.</p>
+            </div>
+            <button class="btn primary" id="liveQuoteBtn" type="button">Fetch Fresh Live Quote Now</button>
+          </div>
+          <div id="liveQuoteOutput"></div>
+          <div style="overflow-x:auto;margin-top:14px"><table id="corridorTable"></table></div>
+        </div>
+
+        <div class="card">
+          <h2>Anti-Correlation Split-Tranche Execution ($1,200 BSC USDC → Arbitrum USDC)</h2>
+          <p class="lead">Instead of broadcasting an easily linkable <code>$1,200.00</code> bridge transfer, ShieldedFlow splits into 3 non-uniform odd-cent confidential quotes across jittered time windows.</p>
+          <div style="overflow-x:auto"><table id="splitTable"></table></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-policy">
+        <div class="card">
+          <h2>Fail-Closed Agent Grant &amp; Timelock Enforcement</h2>
+          <p class="lead">Autonomous AI treasury agent requests evaluated against 5 deterministic gates: <code>CONF-MANDATE-01</code>, <code>CAP-LIMIT-02</code>, <code>CHAIN-ALLOW-03</code>, <code>ADDR-GUARD-04</code>, <code>SLIPPAGE-05</code>.</p>
+          <div style="overflow-x:auto"><table id="policyTable"></table></div>
+        </div>
+        <div class="card">
+          <h2>Live ERC-191 Confidential Intents User-Session Proof</h2>
+          <div class="two-col" id="authBox"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-merkle">
+        <div class="card">
+          <h2>Selective-Disclosure Merkle Payroll Receipt</h2>
+          <p class="lead">
+            Public auditors see only the batch total and compliance flag (<strong>0 individual wallets disclosed</strong>).
+            Select any single contractor below to verify their cryptographic Merkle inclusion proof live in your browser using WebCrypto SHA-256.
+          </p>
+          <div class="two-col">
+            <div id="merkleSummary"></div>
+            <div id="merkleProofBox"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>ShieldedFlow BNB · MIT License · Built by Daniel Chen</span>
+      <span>Live capture: <a href="data/live_evidence.json" target="_blank">data/live_evidence.json</a></span>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
